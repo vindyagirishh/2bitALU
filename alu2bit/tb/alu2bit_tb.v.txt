@@ -1,0 +1,63 @@
+`timescale 1ns / 1ps
+
+////////////////////////////////////////////////////////////////////////////////
+// Company: 
+// Engineer:
+//
+// Create Date:   21:16:36 05/05/2026
+// Design Name:   alu4bit
+// Module Name:   alu4bittb.v
+// Project Name:  alu4bit
+// Target Device:  
+// Tool versions:  
+// Description: 
+//
+// Verilog Test Fixture created by ISE for module: alu4bit
+//
+// Dependencies:
+// 
+// Revision:
+// Revision 0.01 - File Created
+// Additional Comments:
+// 
+////////////////////////////////////////////////////////////////////////////////
+
+module alu4bittb_v;
+
+	// Inputs
+	reg [3:0] a;
+	reg [3:0] b;
+	reg [3:0] sel;
+
+	// Outputs
+	wire [3:0] z;
+
+	// Instantiate the Unit Under Test (UUT)
+	alu4bit uut (
+		.z(z), 
+		.a(a), 
+		.b(b), 
+		.sel(sel)
+	);
+
+	initial begin
+		// Initialize Inputs
+	
+   			 a = 2'd1; b = 2'd2; sel = 4'b000; // ADD
+    #10 sel = 4'b001; // SUB
+    #10 sel = 4'b010; // AND
+    #10 sel = 4'b011; // OR
+    #10 sel = 4'b100; // XOR
+    #10 sel = 4'b101; // NAND
+    #10 sel = 4'b110; // NOR
+    #10 sel = 4'b111; // XNOR
+  
+		// Wait 100 ns for global reset to finish
+		#100 $finish;
+        
+		// Add stimulus here
+
+	end
+      
+endmodule
+

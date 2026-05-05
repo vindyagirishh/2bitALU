@@ -1,0 +1,22 @@
+module alu2bit (
+    input [1:0] a,
+    input [1:0] b,
+    input [2:0] sel,
+    output reg [2:0] z
+);
+
+always @(*) begin
+    case (sel)
+        3'b000: z = a + b;        // ADD
+        3'b001: z = a - b;        // SUB
+        3'b010: z = a & b;        // AND
+        3'b011: z = a | b;        // OR
+        3'b100: z = a ^ b;        // XOR
+        3'b101: z = ~(a & b);     // NAND
+        3'b110: z = ~(a | b);     // NOR
+        3'b111: z = ~(a ^ b);     // XNOR
+        default: z = 3'b000;
+    endcase
+end
+
+endmodule
